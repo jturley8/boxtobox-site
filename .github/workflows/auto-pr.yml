@@ -1,0 +1,49 @@
+# Every branch push gets a pull request and a phone alert when the Netlify preview is ready. Merging stays manual.
+name: Auto pull request
+on:
+  push:
+    branches-ignore: [main]
+concurrency:
+  group: auto-pr-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+  pull-requests: write
+  statuses: read
+jobs:
+  pr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      REPO: ${{ github.repository }}
+      OWNER: ${{ github.repository_owner }}
+      BRANCH: ${{ github.ref_name }}
+      SHA: ${{ github.sha }}
+      TITLE: ${{ github.event.head_commit.message }}
+    steps:
+      - name: Open a pull request if there is none
+        run: |
+          find_pr() { gh api -X GET "repos/$REPO/pulls" -f head="$OWNER:$BRANCH" -f state=open --jq '.[0].number // empty'; }
+          n=$(find_pr)
+          if [ -z "$n" ]; then
+            n=$(gh api "repos/$REPO/pulls" -f title="${TITLE%%$'\n'*}" -f head="$BRANCH" -f base=main \
+                  -f body="Opened automatically. Check the Netlify preview, then merge." --jq .number) || n=$(find_pr)
+          fi
+          [[ "$n" =~ ^[0-9]+$ ]] || { echo "Could not open a pull request"; exit 1; }
+          echo "PR=$n" >> "$GITHUB_ENV"
+      - name: Wait for the Netlify preview, then alert
+        run: |
+          preview=""
+          for i in $(seq 1 60); do
+            preview=$(gh api "repos/$REPO/commits/$SHA/statuses" \
+              --jq '[.[] | select((.context | endswith("deploy-preview")) and .state == "success")][0].target_url // empty')
+            [ -n "$preview" ] && break
+            sleep 10
+          done
+          pr_url="https://github.com/$REPO/pull/$PR"
+          msg="Preview ready: $preview"
+          [ -n "$preview" ] || msg="Pull request #$PR is open, but no preview after 10 minutes."
+          if [ -z "$NTFY_TOPIC" ]; then echo "NTFY_TOPIC not set, no alert. $msg $pr_url"; exit 0; fi
+          curl -fsS -H "Title: BoxToBox site PR #$PR" -H "Click: $pr_url" -d "$msg" "https://ntfy.sh/$NTFY_TOPIC"

@@ -146,3 +146,7 @@ footer .sitemap a{color:#fff;font-size:14px;font-weight:600}
 .details{padding:4px 0 4px 24px;border-left:3px solid var(--navy)}.details h3{font-size:18px;margin-bottom:8px;color:var(--navy)}.details p{color:var(--grey);font-size:15px;line-height:2;margin:0}.details a{color:var(--grey);text-decoration:none}
 
 .home{font-size:14px}
+
+/* phones: logo and button on row one, links always on row two */
+@media(max-width:760px){header .wrap::after{content:"";order:2;flex-basis:100%}}
+@media(max-width:360px){header .wrap{padding-left:16px;padding-right:16px}header img{height:22px}header nav .btn{padding:8px 14px;font-size:14px}}

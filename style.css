@@ -142,3 +142,5 @@ footer{border-top:1px solid rgba(255,255,255,.14)}
 footer .sitemap a{color:#fff;font-size:14px;font-weight:600}
 @media(max-width:760px){header .wrap{flex-wrap:wrap;height:auto;padding-top:14px;padding-bottom:6px}header nav{display:contents}header nav a:not(.btn){display:block;order:3;font-size:15px;padding:10px 0;margin-right:24px}header nav .btn{margin-left:auto}header .wrap{justify-content:flex-start}#about,#who,#services{scroll-margin-top:150px}}
 @media(max-width:760px){footer nav.sitemap a:not(.btn){display:inline-block}}
+
+.details{padding:4px 0 4px 24px;border-left:3px solid var(--navy)}.details h3{font-size:18px;margin-bottom:8px;color:var(--navy)}.details p{color:var(--grey);font-size:15px;line-height:2;margin:0}.details a{color:var(--grey);text-decoration:none}

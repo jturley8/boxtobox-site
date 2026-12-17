@@ -150,3 +150,7 @@ footer .sitemap a{color:#fff;font-size:14px;font-weight:600}
 /* phones: logo and button on row one, links always on row two */
 @media(max-width:760px){header .wrap::after{content:"";order:2;flex-basis:100%}}
 @media(max-width:360px){header .wrap{padding-left:16px;padding-right:16px}header img{height:22px}header nav .btn{padding:8px 14px;font-size:14px}}
+.brands{text-align:center}
+.brands ul{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(5,1fr);gap:36px 24px;align-items:center;justify-items:center}
+.brands img{display:block;max-width:100%;height:auto}
+@media(max-width:760px){.brands ul{grid-template-columns:repeat(2,1fr);gap:30px 20px}}

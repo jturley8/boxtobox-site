@@ -161,3 +161,4 @@ footer .sitemap a{color:#fff;font-size:14px;font-weight:600}
 .svc .item h4{margin:0;font-size:18px;line-height:1.35}
 .svc .item p{grid-column:2;margin:0}
 @media(max-width:700px){.svc{grid-template-columns:minmax(0,1fr)}}
+.photos{padding:56px 0 0}.photos .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,420px));justify-content:center;gap:20px}.photos figure{margin:0}.photos img{width:100%;height:auto;display:block;border-radius:12px}.photos figcaption{margin-top:10px;font-weight:700;color:var(--navy)}@media(max-width:760px){.photos .wrap{grid-template-columns:minmax(0,1fr)}}

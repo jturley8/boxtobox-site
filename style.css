@@ -114,7 +114,7 @@ form .btn{justify-self:start}
 
 /* Home page: numbers, Mac section, services */
 .figs{background:var(--navy);padding:24px 0 96px}
-.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px 24px;background:var(--deep);border-radius:36px;padding:52px 40px;text-align:center;margin:0}
+.panel{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 24px;background:var(--deep);border-radius:36px;padding:52px 40px;text-align:center;margin:0}
 .panel div{display:flex;flex-direction:column-reverse;gap:6px}
 .panel dt{color:#D6E2EE;font-size:18px}
 .panel dd{margin:0;color:var(--amber);font-size:58px;line-height:1.1;font-weight:700;letter-spacing:-.03em}
@@ -161,3 +161,12 @@ form .btn{justify-self:start}
 @media(max-width:860px){.zs,.more{grid-template-columns:1fr}.zs{gap:40px}}
 @media(max-width:700px){.z h3{font-size:21px}.z{gap:18px}.art{flex-basis:76px;width:76px}.zs{margin-top:36px}.more{margin-top:48px}.panel{padding:40px 24px}.places article>div{padding:26px 26px 28px}.quote{padding:36px 24px}.quote p{font-size:23px}}
 .hero .intro p{text-wrap:balance}.macpts p{text-wrap:pretty}
+@media(max-width:640px){.panel{grid-template-columns:1fr}}
+h2{text-wrap:balance}
+.legal a{color:#fff;margin-left:20px;padding:7px 0}
+.fine{margin-top:16px;font-size:15px}
+.prose>*{max-width:680px}.prose h2{font-size:24px;margin-top:40px}.prose p,.prose ul{margin-top:14px;color:var(--text)}.prose ul{padding-left:22px}.prose li{margin-top:8px}
+.panel div{justify-content:flex-end}.panel dt{text-wrap:balance}
+.logo{display:flex;align-items:center;gap:14px}.sym{flex:none}
+@media(max-width:700px){.logo{gap:10px}.sym{width:50px;height:auto}}
+@media(max-width:380px){.sym{display:none}}

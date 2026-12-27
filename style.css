@@ -42,7 +42,7 @@ header nav .btn.white,header nav .btn.white:hover{color:var(--night)}
 .call{display:none}
 
 .hero{margin-top:-1px;background:var(--night);padding:56px 0 0;overflow:hidden}
-.hero .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 56px}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:28px 56px}
 .hero h1{margin-left:-.06em;flex:1 1 520px;max-width:660px;font-size:clamp(36px,4.9vw,62px);line-height:1.04;letter-spacing:-.035em;color:#fff;text-wrap:balance}
 .intro{flex:1 1 320px;max-width:400px;color:#D6E2EE;font-size:19px}
 .intro .actions{margin-top:24px}

@@ -136,7 +136,7 @@ form .btn{justify-self:start}
 .z p{margin:8px 0 2px;font-size:17px;color:#D6E2EE}
 .z a{display:inline-block;padding:10px 0;font-weight:700;color:var(--amber)}
 .z a:hover{color:#fff}
-.more{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1000px;margin:60px auto 0}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1000px;margin:60px auto 0}
 .more div{background:var(--deep);border-radius:28px;padding:28px 28px 30px}
 .more h3{color:#fff;text-wrap:balance;font-size:22px}.more p{margin:10px 0 0;color:#D6E2EE;font-size:17px}
 .quote{max-width:900px;margin:40px auto 0;background:#fff;border:2px dashed #8794A0;border-radius:36px;padding:52px 40px}

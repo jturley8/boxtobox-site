@@ -115,8 +115,7 @@ form .btn{justify-self:start}
 /* Home page: centered hero, numbers, Mac section, services */
 .hero.mid{padding-top:72px}
 .mid .wrap{flex-direction:column;align-items:center;text-align:center;gap:24px}
-.mid h1{flex:none;margin:0;max-width:1080px;font-size:clamp(31px,5.6vw,68px);line-height:1.2}
-.mark{display:inline-block;margin-top:.1em;background:var(--amber);color:var(--night);border-radius:.2em;padding:0 .2em .04em;letter-spacing:-.035em}
+.mid h1{flex:none;margin:0;max-width:1080px;font-size:clamp(31px,5vw,64px);line-height:1.2}
 .mid .intro{flex:none;max-width:620px;font-size:20px}
 .mid .actions{justify-content:center}
 .mid .scene{margin-top:36px}

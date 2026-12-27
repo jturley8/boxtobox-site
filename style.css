@@ -167,6 +167,3 @@ h2{text-wrap:balance}
 .fine{margin-top:16px;font-size:15px}
 .prose>*{max-width:680px}.prose h2{font-size:24px;margin-top:40px}.prose p,.prose ul{margin-top:14px;color:var(--text)}.prose ul{padding-left:22px}.prose li{margin-top:8px}
 .panel div{justify-content:flex-end}.panel dt{text-wrap:balance}
-.logo{display:flex;align-items:center;gap:14px}.sym{flex:none}
-@media(max-width:700px){.logo{gap:10px}.sym{width:50px;height:auto}}
-@media(max-width:380px){.sym{display:none}}
